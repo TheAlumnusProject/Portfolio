@@ -10,16 +10,12 @@ export default {
       console.log('Matrix.vue mounted');
       initGame();
       requestAnimationFrame(gameLoop);
-      window.addEventListener('resize', () => {
-        initGame();
-      });
+      window.addEventListener('resize', initGame);
     });
 
     onUnmounted(() => {
       console.log('Matrix.vue unmounted');
-      window.removeEventListener('resize', () => {
-        initGame();
-      });
+      window.removeEventListener('resize', initGame);
     });
   },
 };
